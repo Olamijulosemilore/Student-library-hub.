@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Library - Home</title>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Firebase JS SDK v12+ -->
+  <script type="module" src="js/script.js" defer></script>
+
+  <style>
+    /* Simple carousel styles */
+    #carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+    #carousel .card {
+      min-width: 250px;
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <h1>Student Library</h1>
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="library.html">Library</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="upload.html">Upload</a></li>
+                  <li><a href="about.html">About</a></li>
+          <li><a href="messages.html">Messages</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- Welcome message -->
+    <section class="hero">
+      <h2>Welcome to the Student Library!</h2>
+      <p>Find and upload course materials, notes, and resources easily.</p>
+      <input type="text" placeholder="Search by Course Code, Topic, or Keyword" id="searchBox">
+    </section>
+
+    <!-- Carousel for recent uploads -->
+    <section>
+      <h2>Recently Uploaded Materials</h2>
+      <div id="carousel"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+    import { getDatabase, ref, onChildAdded } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-database.js";
+
+    // Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyDhid2pc16Vv0sTZWuSb4LbwagJmgasAZk",
+      authDomain: "student-library-3fc13.firebaseapp.com",
+      databaseURL: "https://student-library-3fc13-default-rtdb.europe-west1.firebasedatabase.app/",
+      projectId: "student-library-3fc13",
+      storageBucket: "student-library-3fc13.appspot.com",
+      messagingSenderId: "69162128704",
+      appId: "1:69162128704:web:af3035eb08dd4b349f16a5",
+      measurementId: "G-RTEJLL7L1H"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const database = getDatabase(app);
+
+    const carouselDiv = document.getElementById("carousel");
+
+    // Populate carousel dynamically from Firebase
+    const materialsRef = ref(database, "materials");
+    onChildAdded(materialsRef, (snapshot) => {
+      const m = snapshot.val();
+      const card = document.createElement("div");
+      card.classList.add("card");
+      card.innerHTML = `
+        <h3>${m.courseCode} - ${m.title}</h3>
+        <p>Department: ${m.department}</p>
+        <a href="${m.fileURL}" target="_blank"><button>Preview</button></a>
+        <a href="${m.fileURL}" download><button>Download</button></a>
+      `;
+      carouselDiv.appendChild(card);
+    });
+  </script>
+</body>
+</html>

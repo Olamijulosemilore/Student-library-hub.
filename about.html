@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Library - About</title>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Firebase + Contact JS -->
+  <script type="module" src="js/contact.js" defer></script>
+</head>
+<body>
+  <nav class="navbar">
+    <h1>Student Library</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="library.html">Library</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="upload.html">Upload</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+    </ul>
+  </nav>
+
+  <main class="content">
+    <section>
+      <h2>About Student Library</h2>
+      <p>
+        Welcome to Student Library! Here, you can access lecture notes, assignments, research papers,
+        and other academic resources. Our mission is to provide students with a free, easy-to-use
+        platform for learning and sharing knowledge.
+      </p>
+    </section>
+
+    <section>
+      <h2>Contact / Enquiry</h2>
+      <p>If you have questions, suggestions, or need support, send us a message below:</p>
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="message" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+      <p id="contactStatus" style="color: green; margin-top: 10px;"></p>
+    </section>
+  </main>
+</body>
+</html>

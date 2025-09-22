@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Library - Research</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/Script.js" defer></script>
+   <script src="js/research.js" defer></script>
+</head>
+<body>
+  <nav class="navbar">
+    <h1>Student Library</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="library.html">Library</a></li>
+      <li><a href="research.html" class="active">Research</a></li>
+      <li><a href="upload.html">Upload</a></li>
+            <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <input type="text" placeholder="Search research topics">
+    </section>
+
+    <section>
+      <div class="tabs">
+        <button>Course Materials</button>
+        <button>Research Papers</button>
+        <button>Study Notes</button>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h4>Search for course material you can download by typing your <mark>course topic </mark> and click button below 👇👇</h4>
+        </div>
+        <div class="card">
+          <h4>Research topics you need eg BASIC ELECTRONICS</h4>
+        </div>
+      </div>
+
+      <form action="https://scholar.google.com/scholar" method="GET" target="_blank">
+        <input type="text" name="q" placeholder="Search any course, topic, or research paper..." required>
+        <button type="submit">🔍 Search Scholar</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
